@@ -13,7 +13,7 @@ else:
 
 API_URL = (
     "https://www.penny.ro/api/product-discovery/categories/"
-    f"oferte-site-kw{week}-oferte-penny-card/products"
+    f"oferte-site-kw-{week}-oferte-penny-card/products"
 )
 
 headers = {
