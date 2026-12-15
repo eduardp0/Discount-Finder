@@ -14,19 +14,33 @@ headers = {
     "Accept": "text/html,application/xhtml+xml"
 }
 
+# def get_weekly_offers_url():
+#     response = requests.get(BASE_URL, headers=headers, timeout=30)
+#     response.raise_for_status()
+#
+#     soup = BeautifulSoup(response.text, "html.parser")
+#
+#     for tile in soup.select("a.ABaseContentTile__content"):
+#         title = tile.select_one(".ABaseContentTile__title")
+#
+#         if title and "Lidl Plus" in title.get_text(strip=True):
+#             return urljoin(BASE_URL, tile["href"])
+#
+#     raise Exception("Could not find Lidl Plus weekly offers URL")
+
 def get_weekly_offers_url():
     response = requests.get(BASE_URL, headers=headers, timeout=30)
     response.raise_for_status()
-
     soup = BeautifulSoup(response.text, "html.parser")
+    # Find the Monday offers image
+    img = soup.find("img", alt="Oferte de luni")
+    if img:
+        # Find the parent link
+        link = img.find_parent("a", href=True)
+        if link:
+            return urljoin(BASE_URL, link["href"])
 
-    for tile in soup.select("a.ABaseContentTile__content"):
-        title = tile.select_one(".ABaseContentTile__title")
-
-        if title and "Lidl Plus" in title.get_text(strip=True):
-            return urljoin(BASE_URL, tile["href"])
-
-    raise Exception("Could not find Lidl Plus weekly offers URL")
+    raise Exception("Could not find Monday offers URL")
 
 def extract_prices(data):
     price = old_price = discount_percent = None
